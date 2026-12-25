@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformer: The Shared Foundation of Modern LLMs | LLM Primer 02</title>
+<style>
+:root{--accent:#4338ca;--soft:#eef0fb;--bg:#f4f4fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1c2430;font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:36px 20px 56px}
+article{background:#fff;border:1px solid #e1e3ee;border-top:6px solid var(--accent);border-radius:14px;padding:38px 44px 40px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:14px 0 16px}
+.lead{font-size:18px;line-height:1.75;color:#596576;margin:0 0 28px}
+h2{font-size:21px;line-height:1.45;margin:32px 0 10px}
+p{margin:0 0 15px}
+ul{margin:0 0 16px;padding-left:1.25em}
+li{margin:5px 0}
+.note{margin:26px 0 4px;padding:15px 18px;background:var(--soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+.note b{color:var(--accent)}
+footer{margin:0;padding:20px 10px 0;text-align:center;font-size:12px;color:#7b8794}
+@media(max-width:620px){body{font-size:16px}main{padding:14px 10px 36px}article{padding:26px 20px 30px;border-radius:10px}}
+@media print{body{background:#fff}main{max-width:none;padding:0}article{border:0;border-radius:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<span class="kicker">LARGE LANGUAGE MODELS · 02</span>
+<h1>Transformer: The Shared Foundation of Modern LLMs</h1>
+<p class="lead">In 2017, the paper “Attention Is All You Need” introduced the Transformer. Almost every major large language model today is built on this architecture or a variant of it. Its key contribution is letting the model attend to any position in the context as needed.</p>
+
+<h2>Before Transformers: The Limits of Recurrent Networks</h2>
+<p>Before Transformers, recurrent neural networks (RNNs) processed sentences one word at a time. In long sentences, early information tended to fade, and training was hard to parallelize. That hurt both quality and the ability to scale.</p>
+
+<h2>Self-Attention: Words Talk Directly to Words</h2>
+<p>For each word in a sequence, the model produces three vectors: a query, a key, and a value—roughly, “what I am looking for,” “what I am,” and “what I can offer.” It compares the query with every key, computes attention weights, and combines the corresponding values.</p>
+<p>This lets a pronoun and its referent, or a modifier and the word it modifies, connect directly instead of relying only on information passed step by step.</p>
+
+<h2>Multiple Heads and Deep Stacking</h2>
+<p>One attention pattern is called a head. Multiple heads let the model examine text from different angles—syntax, reference, and meaning—at the same time. As layers stack, lower layers pick up word forms and phrases, while higher layers build more abstract relationships.</p>
+
+<h2>Position and Causal Masking</h2>
+<p>Attention itself has no sense of order, so positional encodings tell the model how words are sequenced. Generative models also use a causal mask, which lets a word see only the words before it. This supports parallel computation during training and token-by-token generation at inference.</p>
+
+<h2>Why It Scales</h2>
+<p>Most Transformer computation is matrix multiplication, which maps well to GPUs and TPUs. Depth, width, and data can all be scaled up. That engineering scalability is what allowed scaling laws to pay off.</p>
+
+<h2>Its Limits</h2>
+<p>Attention cost grows quickly with sequence length, so long context is both expensive and hard to use well. Models absorb biases and errors from training data. Attending to information is not the same as truly understanding it. Architecture is only the base; data, training, and alignment matter just as much.</p>
+
+<div class="note"><b>In one line:</b> the Transformer lets each word see the other words it needs in context.</div>
+</article>
+<footer>Independent explainer · Works offline</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents: From Answering to Acting | LLM Primer 10</title>
+<style>
+:root{--accent:#334155;--soft:#e9edf2;--bg:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1c2430;font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:36px 20px 56px}
+article{background:#fff;border:1px solid #dfe3e8;border-top:6px solid var(--accent);border-radius:14px;padding:38px 44px 40px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:14px 0 16px}
+.lead{font-size:18px;line-height:1.75;color:#596576;margin:0 0 28px}
+h2{font-size:21px;line-height:1.45;margin:32px 0 10px}
+p{margin:0 0 15px}
+ul{margin:0 0 16px;padding-left:1.25em}
+li{margin:5px 0}
+.note{margin:26px 0 4px;padding:15px 18px;background:var(--soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+.note b{color:var(--accent)}
+footer{margin:0;padding:20px 10px 0;text-align:center;font-size:12px;color:#7b8794}
+@media(max-width:620px){body{font-size:16px}main{padding:14px 10px 36px}article{padding:26px 20px 30px;border-radius:10px}}
+@media print{body{background:#fff}main{max-width:none;padding:0}article{border:0;border-radius:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<span class="kicker">LARGE LANGUAGE MODELS · 10</span>
+<h1>AI Agents: From Answering to Acting</h1>
+<p class="lead">An AI agent is a system built on a large language model that can take multiple steps toward a goal. It does more than answer: it calls tools, reads results, and adjusts its plan until the task is done.</p>
+
+<h2>The Loop</h2>
+<p><b>Observe</b>: read the user input, tool outputs, and environment state. <b>Plan</b>: break down the goal and choose the next step. <b>Act</b>: call search, code, databases, or external APIs. <b>Reflect</b>: inspect results and fix errors or stop. The loop repeats until a stopping condition is met.</p>
+
+<h2>Key Components</h2>
+<ul>
+<li><b>Model</b>: understands, reasons, and chooses actions.</li>
+<li><b>Tools</b>: search, code execution, file handling, business APIs.</li>
+<li><b>Memory</b>: short-term conversation context and long-term storage.</li>
+<li><b>Planning and state management</b>: track progress and avoid loops or drift.</li>
+<li><b>Permissions and sandboxing</b>: limit what it can do and access.</li>
+</ul>
+
+<h2>How It Differs from a Chatbot</h2>
+<p>A chatbot mostly gives text suggestions. An agent takes real actions, such as looking up orders, editing code, sending email, or filing tickets. A mistake is no longer just a bad sentence; it can have real consequences.</p>
+
+<h2>Main Risks</h2>
+<p>Wrong tool calls, overprivileged access, prompt injection, loops that burn time and money, and missing audit records. Systems need least privilege, sandboxes, confirmation points, timeouts and budgets, and traceable logs.</p>
+
+<h2>Realistic Boundaries</h2>
+<p>Agents fit tasks with clear boundaries and verifiable results, such as research and synthesis, code changes followed by tests, or repetitive workflow automation. For high-risk, open-ended, or hard-to-verify work, keep human oversight and plan for failure.</p>
+
+<div class="note"><b>In one line:</b> the hard part of an agent is not calling tools; it is knowing when to stop, recovering from errors, and staying within permissions.</div>
+</article>
+<footer>Independent explainer · Works offline</footer>
+</main>
+</body>
+</html>

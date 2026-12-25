@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pretraining: Building the Foundation | LLM Primer 04</title>
+<style>
+:root{--accent:#15803d;--soft:#ecf6ee;--bg:#f3f7f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1c2430;font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:36px 20px 56px}
+article{background:#fff;border:1px solid #dfe8df;border-top:6px solid var(--accent);border-radius:14px;padding:38px 44px 40px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:14px 0 16px}
+.lead{font-size:18px;line-height:1.75;color:#596576;margin:0 0 28px}
+h2{font-size:21px;line-height:1.45;margin:32px 0 10px}
+p{margin:0 0 15px}
+ul{margin:0 0 16px;padding-left:1.25em}
+li{margin:5px 0}
+.note{margin:26px 0 4px;padding:15px 18px;background:var(--soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+.note b{color:var(--accent)}
+footer{margin:0;padding:20px 10px 0;text-align:center;font-size:12px;color:#7b8794}
+@media(max-width:620px){body{font-size:16px}main{padding:14px 10px 36px}article{padding:26px 20px 30px;border-radius:10px}}
+@media print{body{background:#fff}main{max-width:none;padding:0}article{border:0;border-radius:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<span class="kicker">LARGE LANGUAGE MODELS · 04</span>
+<h1>Pretraining: Building the Foundation</h1>
+<p class="lead">Pretraining is the model's first large-scale learning phase. Starting from random parameters, the model practices on massive amounts of text and gradually acquires language ability and world knowledge. Fine-tuning and alignment are built on top of it.</p>
+
+<h2>Self-Supervised Learning</h2>
+<p>Pretraining does not require a human to label every sentence. The model mainly predicts the next token, or fills in masked text; the text itself supplies the answers. Training on trillions of tokens teaches vocabulary, syntax, common sense, and some reasoning patterns.</p>
+
+<h2>Data Is the Foundation</h2>
+<p>Text comes from websites, books, papers, encyclopedias, code, and more. Cleaning, deduplication, filtering low-quality or harmful content, and balancing languages all materially affect results. Quality is often more important than raw quantity.</p>
+
+<h2>Scale and Cost</h2>
+<p>Larger models, more data, and more compute usually produce lower training loss—the pattern known as scaling laws. But the three need balance; simply adding parameters may not pay off. Pretraining requires large GPU clusters, running for weeks or months at enormous cost.</p>
+
+<h2>Pretraining Is Not Yet a Usable Assistant</h2>
+<p>A base model after pretraining is only very good at continuing text. It may not follow instructions, and it is not automatically safe. It may also absorb bias, errors, and outdated information. Turning it into a useful assistant requires instruction tuning and preference alignment.</p>
+
+<h2>How Knowledge Is Stored</h2>
+<p>Knowledge is compressed into model parameters rather than kept in a database that can be queried row by row. That enables smooth generalization, but also makes precise sourcing and updates difficult. This is why organizations often add retrieval-augmented generation (RAG).</p>
+
+<div class="note"><b>In one line:</b> pretraining compresses knowledge through prediction, not by hand-coding rules.</div>
+</article>
+<footer>Independent explainer · Works offline</footer>
+</main>
+</body>
+</html>

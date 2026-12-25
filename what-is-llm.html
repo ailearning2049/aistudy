@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is a Large Language Model? | LLM Primer 01</title>
+<style>
+:root{--accent:#0f766e;--soft:#eef7f5;--bg:#f3f5f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1c2430;font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:36px 20px 56px}
+article{background:#fff;border:1px solid #e1e6e6;border-top:6px solid var(--accent);border-radius:14px;padding:38px 44px 40px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:14px 0 16px}
+.lead{font-size:18px;line-height:1.75;color:#596576;margin:0 0 28px}
+h2{font-size:21px;line-height:1.45;margin:32px 0 10px}
+p{margin:0 0 15px}
+ul{margin:0 0 16px;padding-left:1.25em}
+li{margin:5px 0}
+.note{margin:26px 0 4px;padding:15px 18px;background:var(--soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+.note b{color:var(--accent)}
+footer{margin:0;padding:20px 10px 0;text-align:center;font-size:12px;color:#7b8794}
+@media(max-width:620px){body{font-size:16px}main{padding:14px 10px 36px}article{padding:26px 20px 30px;border-radius:10px}}
+@media print{body{background:#fff}main{max-width:none;padding:0}article{border:0;border-radius:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<span class="kicker">LARGE LANGUAGE MODELS · 01</span>
+<h1>What Is a Large Language Model?</h1>
+<p class="lead">A large language model (LLM) is an AI system trained on huge amounts of text. It can understand, continue, and generate natural language, and it powers chatbots, writing assistants, translation tools, and coding helpers.</p>
+
+<h2>Core Task: Predict the Next Token</h2>
+<p>During training, the model repeatedly reads some text and guesses the next word or subword (token). When it guesses wrong, it adjusts its internal parameters; when it guesses right, it keeps the pattern. Across a vast number of examples, it learns grammar, facts, reasoning patterns, and many writing styles.</p>
+<p>So an LLM is less like a search engine looking up answers in a database and more like a language expert who has read widely and is very good at continuing text.</p>
+
+<h2>Parameters, Data, and Compute</h2>
+<ul>
+<li><b>Parameters</b>: the adjustable numbers inside the model, ranging from billions to hundreds of billions.</li>
+<li><b>Data</b>: text from websites, books, papers, and code; quality and diversity directly shape capability.</li>
+<li><b>Compute</b>: training requires large clusters of GPUs or TPUs, plus significant energy.</li>
+</ul>
+<p>More parameters often help, but they are not the only factor. Data quality, training methods, and alignment also determine real-world performance.</p>
+
+<h2>Training Stages</h2>
+<p><b>Pretraining</b> builds language and world knowledge; <b>instruction tuning</b> teaches the model to follow requests; <b>preference alignment</b> makes it more helpful, honest, and careful about boundaries. Chat models today usually go through all three.</p>
+
+<h2>What It Can and Cannot Do</h2>
+<p>It is good at summarizing, rewriting, translation, brainstorming, drafting code, and open-ended Q&amp;A. But it cannot guarantee that every sentence is true: it may hallucinate facts, its knowledge may be out of date, and it does not reliably keep long-term memory unless a product adds it. For medical, legal, or financial decisions, check the sources and keep a human in the loop.</p>
+
+<div class="note"><b>In one line:</b> LLMs are brilliant at organizing language and generating ideas, but they do not automatically become all-knowing databases.</div>
+</article>
+<footer>Independent explainer · Works offline</footer>
+</main>
+</body>
+</html>
