@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Engineering: Telling the Model Clearly What to Do | LLM Primer 08</title>
+<style>
+:root{--accent:#a16207;--soft:#faf2df;--bg:#fbf8f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1c2430;font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:36px 20px 56px}
+article{background:#fff;border:1px solid #ebe1cc;border-top:6px solid var(--accent);border-radius:14px;padding:38px 44px 40px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:14px 0 16px}
+.lead{font-size:18px;line-height:1.75;color:#596576;margin:0 0 28px}
+h2{font-size:21px;line-height:1.45;margin:32px 0 10px}
+p{margin:0 0 15px}
+ul{margin:0 0 16px;padding-left:1.25em}
+li{margin:5px 0}
+.note{margin:26px 0 4px;padding:15px 18px;background:var(--soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+.note b{color:var(--accent)}
+footer{margin:0;padding:20px 10px 0;text-align:center;font-size:12px;color:#7b8794}
+@media(max-width:620px){body{font-size:16px}main{padding:14px 10px 36px}article{padding:26px 20px 30px;border-radius:10px}}
+@media print{body{background:#fff}main{max-width:none;padding:0}article{border:0;border-radius:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<span class="kicker">LARGE LANGUAGE MODELS · 08</span>
+<h1>Prompt Engineering: Telling the Model Clearly What to Do</h1>
+<p class="lead">A prompt is the task brief between a person and a model. Prompt engineering means describing goals, materials, and limits clearly enough that the model produces the desired result more consistently. It depends on the model's abilities and on good task design.</p>
+
+<h2>Six Elements</h2>
+<ul>
+<li><b>Role</b>: say what perspective the model should take when useful, but do not let a role replace the actual task.</li>
+<li><b>Task</b>: use a verb to state exactly what to do, such as summarize, compare, rewrite, or extract.</li>
+<li><b>Context</b>: supply the necessary material and background, without irrelevant noise.</li>
+<li><b>Constraints</b>: length, tone, format, musts, and must-nots.</li>
+<li><b>Examples</b>: one to three input-output examples often convey behavior better than an abstract description.</li>
+<li><b>Output</b>: specify the format, such as JSON, a table, or bullet points, especially when a program will consume it.</li>
+</ul>
+
+<h2>Writing More Reliably</h2>
+<p>Separate the material clearly from the question and label each part. Ask the model to point out gaps when information is missing. For complex tasks, outline first and then answer. When facts matter, require sources and allow “I don't know.” Conflicting requirements reduce reliability.</p>
+
+<h2>Few-Shot Examples and Step-by-Step Reasoning</h2>
+<p>A few examples quickly convey format and judgment criteria. For complex problems, you can ask for analysis before a conclusion, but watch cost and remember that “reasoning” does not guarantee correctness. Breaking a task into checkable steps is often more effective than asking the model to “think carefully.”</p>
+
+<h2>Don't Mystify Prompting</h2>
+<p>Prompts cannot replace reliable data, retrieval, tools, and access controls. For high-stakes work, design human review and verification. Iterating against real cases is more valuable than searching for a magic phrase.</p>
+
+<div class="note"><b>In one line:</b> a good prompt is not a magic spell; it is a clear task brief.</div>
+</article>
+<footer>Independent explainer · Works offline</footer>
+</main>
+</body>
+</html>
