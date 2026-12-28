@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alignment and RLHF: Making Models Useful and Safe | LLM Primer 06</title>
+<style>
+:root{--accent:#be123c;--soft:#fbecef;--bg:#fbf4f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1c2430;font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:36px 20px 56px}
+article{background:#fff;border:1px solid #eedde3;border-top:6px solid var(--accent);border-radius:14px;padding:38px 44px 40px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:14px 0 16px}
+.lead{font-size:18px;line-height:1.75;color:#596576;margin:0 0 28px}
+h2{font-size:21px;line-height:1.45;margin:32px 0 10px}
+p{margin:0 0 15px}
+ul{margin:0 0 16px;padding-left:1.25em}
+li{margin:5px 0}
+.note{margin:26px 0 4px;padding:15px 18px;background:var(--soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+.note b{color:var(--accent)}
+footer{margin:0;padding:20px 10px 0;text-align:center;font-size:12px;color:#7b8794}
+@media(max-width:620px){body{font-size:16px}main{padding:14px 10px 36px}article{padding:26px 20px 30px;border-radius:10px}}
+@media print{body{background:#fff}main{max-width:none;padding:0}article{border:0;border-radius:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<span class="kicker">LARGE LANGUAGE MODELS · 06</span>
+<h1>Alignment and RLHF: Making Models Useful and Safe</h1>
+<p class="lead">A model fresh from pretraining knows a lot, but it does not necessarily follow instructions. Alignment tries to make its behavior match human intentions and values. It is not a single switch but an ongoing program of training and evaluation.</p>
+
+<h2>Why Alignment Matters</h2>
+<p>The pretraining objective is continuation, not “help the user.” A base model may refuse a reasonable request, ramble, or produce harmful or false content. Alignment aims to improve helpfulness, honesty, and safety at the same time.</p>
+
+<h2>From Demonstrations to Preferences</h2>
+<ul>
+<li><b>Instruction tuning</b>: humans write high-quality demonstrations so the model learns to follow formats and intent.</li>
+<li><b>Reward modeling</b>: annotators rank several responses, and a model is trained to predict those preferences.</li>
+<li><b>RLHF</b>: a reward model scores responses, and reinforcement learning (for example PPO) optimizes the generation policy.</li>
+</ul>
+
+<h2>Simpler Methods Such as DPO</h2>
+<p>RLHF is complex and can be unstable to train. Methods such as DPO optimize the model directly on pairs of preferred and less-preferred responses, removing the explicit reward model and lowering the engineering barrier. Data quality is still central.</p>
+
+<h2>Competing Goals</h2>
+<p>Helpfulness, honesty, and harmlessness can conflict. Excessive caution becomes unnecessary refusal; excessive agreeableness encourages sycophancy; optimizing only for safety can reduce usefulness. Good alignment balances these goals for the situation.</p>
+
+<h2>Limits of Alignment</h2>
+<p>Annotators disagree, and preference data carries bias. Models can exploit loopholes in a reward model—reward hacking. Red-teaming finds problems but cannot exhaust them. Alignment must be revisited as capabilities and usage change, with continuous evaluation, updates, and human oversight.</p>
+
+<div class="note"><b>In one line:</b> alignment does not install a perfectly correct moral compass; it steers capability toward human intent and boundaries.</div>
+</article>
+<footer>Independent explainer · Works offline</footer>
+</main>
+</body>
+</html>
